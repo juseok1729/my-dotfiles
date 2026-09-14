@@ -16,6 +16,13 @@ alias ....="cd ../../.."
 alias ssh_pve="ssh peter-pve"
 alias colima-start="colima start --cpu 2 --memory 4 --disk 30"
 
+# Etevers kakaobank_poc Aliases
+alias ssh_kakaobank_poc_bastion_oci="ssh -L 1521:10.0.2.50:1521 kakaobank-poc-bastion"
+alias ssh_kakaobank_poc_bastion_aws="ssh -L 13306:kakaobank-poc-priv-mysql.cluster-cto4esag0mja.ap-northeast-2.rds.amazonaws.com:3306 -L 15432:kakaobank-poc-priv-pg.cluster-cto4esag0mja.ap-northeast-2.rds.amazonaws.com:5432 aws-poc-bastion"
+alias ssh_kakaobank_poc_bastion_aws_mysql="ssh -L 13306:kakaobank-poc-priv-mysql.cluster-cto4esag0mja.ap-northeast-2.rds.amazonaws.com:3306 aws-poc-bastion"
+alias ssh_oci_dbcs_appkb="sqlplus APPKB/Apcdec55_#Kb@localhost:1521/KBPDB1.priv.kbvcn.oraclevcn.com"
+alias ssh_oci_dbcs_ggadmin="sqlplus GGADMIN/GGchja91_#Zx@localhost:1521/KBPDB1.priv.kbvcn.oraclevcn.com"
+
 # export KUBECONFIG=~/.kube/homelab-config
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
@@ -162,3 +169,51 @@ ZSH_HIGHLIGHT_MAXLENGTH=200
 source /home/ubuntu/.oh-my-zsh/custom/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
 
 #zprof
+
+export PATH=/home/ubuntu/bin:$PATH
+
+[[ -e "/home/ubuntu/lib/oracle-cli/lib/python3.13/site-packages/oci_cli/bin/oci_autocomplete.sh" ]] && source "/home/ubuntu/lib/oracle-cli/lib/python3.13/site-packages/oci_cli/bin/oci_autocomplete.sh"
+
+# --- kakaobank_poc OCI 환경변수 (CLAUDE.md 규칙: 프로파일 KAKAOBANK / compartment kakaobank_poc) ---
+export OCI_CLI_PROFILE=DEFAULT
+export OCI_CLI_REGION=ap-seoul-1
+export P=KAKAOBANK
+export TENANCY=ocid1.tenancy.oc1..aaaaaaaas7p34lrvrfzqp7h2jc4z2uemrcl6howfntsntlb2ei6zvuivqfua
+export CID=ocid1.compartment.oc1..aaaaaaaaa5gmmhwwpxin3utlhebrbpvbk7jgi5cwytxwymwnsta6lf27cfyq
+export TAGS='{"project":"kakaobank_poc","owner":"etevers","prefix":"kakaobank"}'
+export JCID=ocid1.compartment.oc1..aaaaaaaan7rnckziu6zto44ch2aobo5q6tbarhukr2lzahul4lq67kaewlaq
+export DGID=ocid1.dynamicgroup.oc1..aaaaaaaazkww2ynyy23cuxoc7oamzczg34q4loc7evvdztsvtae4esv42f3a
+
+# --- kakaobank-poc AWS 환경변수
+export PGHOST=kakaobank-poc-pg.cluster-cto4esag0mja.ap-northeast-2.rds.amazonaws.com
+export MYHOST=kakaobank-poc-mysql.cluster-cto4esag0mja.ap-northeast-2.rds.amazonaws.com
+
+# oci-cli 진행 스피너가 non-UTF8 로케일에서 UnicodeEncodeError 를 내는 문제 회피
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+export PYTHONIOENCODING=UTF-8
+export LD_LIBRARY_PATH=/home/ubuntu/oracle/instantclient_23_26:$LD_LIBRARY_PATH
+export PATH=/home/ubuntu/oracle/instantclient_23_26:$PATH
+
+# WYD
+export WYD_SOLUTION="ocid1.compartment.oc1..aaaaaaaaai3dnm5jl5dshw3fbam7axqinx3lkwynuceyjdlq4j6mzqmlkcva"
+export WYD_LOGISTICS="ocid1.compartment.oc1..aaaaaaaamybhsznggc3azl466c6a25esaxnr5zufxrws3wlt6wzwds3vhxgq"
+export WYD_PILGRIM="ocid1.compartment.oc1..aaaaaaaavyyhqyelak3m5declv2toxana7niq5lor7unwynsrobksb5qpmnq"
+export WYD_POC="ocid1.compartment.oc1..aaaaaaaa7vrkhnlxgutmdpq3ocmdpngqylyhq53fpniv6rhn3e2kfip5j3gq"
+export WYD_ROOT="ocid1.tenancy.oc1..aaaaaaaarz47fgaqmpx443oqfittn75ihaeq7vohvbpujg36vwil7agnk45a"
+
+# Bastion Session
+export BASTION_ID="ocid1.bastion.oc1.ap-seoul-1.amaaaaaazwnc6yaapr5lnkw7uxrwtm5qurf265jpd4pwvhq2xmageytyouna"
+export JUMP_VM="ocid1.instance.oc1.ap-seoul-1.anuwgljrzwnc6yac44qxbils2krw5wxweuoqbl7y74cz3ndx24qzqfw3tlvq"
+#alias bastion_create_session="$(oci bastion session create-managed-ssh \
+#  --bastion-id $BASTION_ID \
+#  --target-resource-id $JUMP_VM \
+#  --target-os-username opc \
+#  --ssh-public-key-file ~/.ssh/ssh-key-2026-09-07.key.pub \
+#  --session-ttl 10800 \
+#  --wait-for-state SUCCEEDED --query 'data.id' --raw-output)"
+
+# OKE(DEFAULT)
+export KUBECONFIG=$HOME/.kube/config
+
+[[ -e "/home/ubuntu/lib/oci_autocomplete.sh" ]] && source "/home/ubuntu/lib/oci_autocomplete.sh"
