@@ -2,3 +2,4 @@
 vmIdleTimeout = -1
 memory = 8GB
 swap = 0
+autoMemoryReclaim = gradual
